@@ -1,0 +1,938 @@
+# Daikin Altherma 4 Modbus Configuration
+
+- name: altherma4
+  type: tcp
+  host: 192.168.112.110  # TODO: Set your Altherma 4 IP address
+  port: 502
+  delay: 0
+  timeout: 5
+  retries: 3
+
+  climates:
+    # Main Zone - Leaving Water Temperature Control
+    - name: "Altherma4 Main Zone LWT"
+      unique_id: altherma4_main_zone_lwt
+      address: 39  # Leaving Water Temperature pre-PHE - Register 40, 0-based = 39
+      input_type: input
+      data_type: int16
+      current_temp_scale: 0.01
+      temperature_unit: C
+      precision: 2  # Display 2 decimal places
+      min_temp: 25
+      max_temp: 55
+      temp_step: 1
+      # Target Leaving Water Temperature for heating (Register 1)
+      # Uses register 1 (lwt_main_heating_setpoint)
+      target_temp_register: 0  # lwt_main_heating_setpoint - Register 1, 0-based = 0
+      target_temp_scale: 1
+
+      hvac_onoff_register: 3
+
+      hvac_mode_register:
+        address: 2  # operation_mode_set - Register 3, 0-based = 2
+        values:
+          state_auto: 0
+          state_heat: 1
+          state_cool: 2
+      fan_mode_register:
+        address: 8
+        values:
+          state_fan_on: 0
+          state_fan_low: 2
+          state_fan_auto: 1
+
+  # HOLDING
+  sensors:
+    - name: "Altherma4 LWT Main Heating Setpoint"
+      unique_id: altherma4_lwt_main_heating_setpoint
+      address: 0
+      input_type: holding
+      data_type: int16
+      min_value: 10
+      max_value: 35
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 LWT Main Cooling Setpoint"
+      unique_id: altherma4_lwt_main_cooling_setpoint
+      address: 1
+      input_type: holding
+      data_type: int16
+      min_value: 15
+      max_value: 35
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Operation Mode Set"
+      unique_id: altherma4_operation_mode_set
+      address: 2
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Space Heating Cooling Onoff"
+      unique_id: altherma4_space_heating_cooling_onoff
+      address: 3
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Room Heating Setpoint Main"
+      unique_id: altherma4_room_heating_setpoint_main
+      address: 5
+      input_type: holding
+      data_type: int16
+      min_value: 10
+      max_value: 35
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Room Cooling Setpoint Main"
+      unique_id: altherma4_room_cooling_setpoint_main
+      address: 6
+      input_type: holding
+      data_type: int16
+      min_value: 15
+      max_value: 35
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Quiet Mode"
+      unique_id: altherma4_quiet_mode
+      address: 8
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 DHW Reheat Setpoint"
+      unique_id: altherma4_dhw_reheat_setpoint
+      address: 9
+      input_type: holding
+      data_type: int16
+      min_value: 30
+      max_value: 85
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 DHW Booster Mode Onoff"
+      unique_id: altherma4_dhw_booster_mode_onoff
+      address: 12
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 DHW Boost Setpoint"
+      unique_id: altherma4_dhw_boost_setpoint
+      address: 13
+      input_type: holding
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      min_value: 30
+      max_value: 85
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 DHW Single Heatup Onoff"
+      unique_id: altherma4_dhw_single_heatup_onoff
+      address: 14
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 DHW Single Heatup Setpoint"
+      unique_id: altherma4_dhw_single_heatup_setpoint
+      address: 15
+      input_type: holding
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      min_value: 30
+      max_value: 85
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Main Heating Offset"
+      unique_id: altherma4_main_heating_offset
+      address: 53
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Main Cooling Offset"
+      unique_id: altherma4_main_cooling_offset
+      address: 54
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Smart Grid Mode"
+      unique_id: altherma4_smart_grid_mode
+      address: 55
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 General Power Limit"
+      unique_id: altherma4_general_power_limit
+      address: 57
+      input_type: holding
+      data_type: uint16
+      scale: 0.01
+      precision: 2
+      unit_of_measurement: "kW"
+
+    - name: "Altherma4 LWT Add Heating Setpoint"
+      unique_id: altherma4_lwt_add_heating_setpoint
+      address: 62
+      input_type: holding
+      data_type: int16
+      min_value: 10
+      max_value: 35
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 LWT Add Cooling Setpoint"
+      unique_id: altherma4_lwt_add_cooling_setpoint
+      address: 63
+      input_type: holding
+      data_type: int16
+      min_value: 15
+      max_value: 35
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Add Heating Offset"
+      unique_id: altherma4_add_heating_offset
+      address: 65
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Add Cooling Offset"
+      unique_id: altherma4_add_cooling_offset
+      address: 66
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Weather Dependent Heating Main"
+      unique_id: altherma4_weather_dependent_heating_main
+      address: 67
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Weather Dependent Cooling Main"
+      unique_id: altherma4_weather_dependent_cooling_main
+      address: 68
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Weather Dependent Heating Add"
+      unique_id: altherma4_weather_dependent_heating_add
+      address: 70
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Weather Dependent Cooling Add"
+      unique_id: altherma4_weather_dependent_cooling_add
+      address: 71
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Thermostat Request Main"
+      unique_id: altherma4_thermostat_request_main
+      address: 73
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Thermostat Request Add"
+      unique_id: altherma4_thermostat_request_add
+      address: 74
+      input_type: holding
+      data_type: int16
+
+    - name: "Altherma4 Room Heating Setpoint Main Precise"
+      unique_id: altherma4_room_heating_setpoint_main_precise
+      address: 75
+      input_type: holding
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      min_value: 10
+      max_value: 35
+
+    - name: "Altherma4 Room Cooling Setpoint Main Precise"
+      unique_id: altherma4_room_cooling_setpoint_main_precise
+      address: 76
+      input_type: holding
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      min_value: 15
+      max_value: 35
+
+    - name: "Altherma4 Room Heating Setpoint Add"
+      unique_id: altherma4_room_heating_setpoint_add
+      address: 77
+      input_type: holding
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      min_value: 10
+      max_value: 35
+
+    - name: "Altherma4 Room Cooling Setpoint Add"
+      unique_id: altherma4_room_cooling_setpoint_add
+      address: 78
+      input_type: holding
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      min_value: 15
+      max_value: 35
+
+    - name: "Altherma4 DHW Mode Setting"
+      unique_id: altherma4_dhw_mode_setting
+      address: 79
+      input_type: holding
+      data_type: int16
+
+
+
+    # INPUT
+    - name: "Altherma4 Unit Abnormality"
+      unique_id: altherma4_unit_abnormality
+      address: 20
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Unit Abnormality Code"
+      unique_id: altherma4_unit_abnormality_code
+      address: 21
+      input_type: input
+      data_type: string
+      count: 1
+
+    - name: "Altherma4 Unit Abnormality Subcode"
+      unique_id: altherma4_unit_abnormality_subcode
+      address: 22
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Circulation Pump Running Int"
+      unique_id: altherma4_circulation_pump_running_int
+      address: 29
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Compressor Run Int"
+      unique_id: altherma4_compressor_run_int
+      address: 30
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Booster Heater Run"
+      unique_id: altherma4_booster_heater_run
+      address: 31
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Disinfection Operation Int"
+      unique_id: altherma4_disinfection_operation_int
+      address: 32
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Defrost Restart"
+      unique_id: altherma4_defrost_restart
+      address: 34
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Hot Start Int"
+      unique_id: altherma4_hot_start_int
+      address: 35
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Three Way Valve"
+      unique_id: altherma4_three_way_valve
+      address: 36
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Operation Mode"
+      unique_id: altherma4_operation_mode
+      address: 37
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Leaving Water Temp Pre Phe"
+      unique_id: altherma4_leaving_water_temp_pre_phe
+      address: 39
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Leaving Water Temp Pre Buh"
+      unique_id: altherma4_leaving_water_temp_pre_buh
+      address: 40
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Return Water Temp"
+      unique_id: altherma4_return_water_temp
+      address: 41
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 DHW Temp"
+      unique_id: altherma4_dhw_temp
+      address: 42
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Outside Air Temp"
+      unique_id: altherma4_outside_air_temp
+      address: 43
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Liquid Refrigerant Temp"
+      unique_id: altherma4_liquid_refrigerant_temp
+      address: 44
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Flow Rate"
+      unique_id: altherma4_flow_rate
+      address: 48
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 1
+      device_class: volume_flow_rate
+      unit_of_measurement: "L/min"
+
+    - name: "Altherma4 Remote Controller Room Temp Main"
+      unique_id: altherma4_remote_controller_room_temp_main
+      address: 49
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Heatpump Power Consumption"
+      unique_id: altherma4_heatpump_power_consumption
+      address: 50
+      input_type: input
+      data_type: uint16
+      scale: 0.01
+      precision: 2
+      device_class: power
+      unit_of_measurement: "kW"
+
+    - name: "Altherma4 DHW Normal Operation"
+      unique_id: altherma4_dhw_normal_operation
+      address: 51
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Space Heating Cooling Operation"
+      unique_id: altherma4_space_heating_cooling_operation
+      address: 52
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Main Heating Setpoint Min"
+      unique_id: altherma4_lwt_main_heating_setpoint_min
+      address: 53
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+
+    - name: "Altherma4 Main Heating Setpoint Max"
+      unique_id: altherma4_lwt_main_heating_setpoint_max
+      address: 54
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+
+    - name: "Altherma4 Main Cooling Setpoint Min"
+      unique_id: altherma4_lwt_main_cooling_setpoint_min
+      address: 55
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+
+    - name: "Altherma4 Main Cooling Setpoint Max"
+      unique_id: altherma4_lwt_main_cooling_setpoint_max
+      address: 56
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+
+    - name: "Altherma4 Add Heating Setpoint Min"
+      unique_id: altherma4_lwt_add_heating_setpoint_min
+      address: 57
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+
+    - name: "Altherma4 Add Heating Setpoint Max"
+      unique_id: altherma4_lwt_add_heating_setpoint_max
+      address: 58
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+
+    - name: "Altherma4 Add Cooling Setpoint Min"
+      unique_id: altherma4_lwt_add_cooling_setpoint_min
+      address: 59
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+
+    - name: "Altherma4 Add Cooling Setpoint Max"
+      unique_id: altherma4_lwt_add_cooling_setpoint_max
+      address: 60
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+
+    - name: "Altherma4 Disinfection State"
+      unique_id: altherma4_disinfection_state
+      address: 62
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Holiday Mode"
+      unique_id: altherma4_holiday_mode
+      address: 63
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Demand Response Mode"
+      unique_id: altherma4_demand_response_mode
+      address: 64
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Bypass Valve Position"
+      unique_id: altherma4_bypass_valve_position
+      address: 65
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      unit_of_measurement: "%"
+
+    - name: "Altherma4 Tank Valve Position"
+      unique_id: altherma4_tank_valve_position
+      address: 66
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      unit_of_measurement: "%"
+
+    - name: "Altherma4 Circulation Pump Speed"
+      unique_id: altherma4_circulation_pump_speed
+      address: 67
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      unit_of_measurement: "%"
+
+    - name: "Altherma4 Mixing Kit Mixed Pump Pwm"
+      unique_id: altherma4_mixing_kit_mixed_pump_pwm
+      address: 68
+      input_type: input
+      data_type: int16
+      unit_of_measurement: "%"
+
+    - name: "Altherma4 Mixing Kit Direct Pump Pwm"
+      unique_id: altherma4_mixing_kit_direct_pump_pwm
+      address: 69
+      input_type: input
+      data_type: int16
+      unit_of_measurement: "%"
+
+    - name: "Altherma4 Mixing Kit Valve Position"
+      unique_id: altherma4_mixing_kit_valve_position
+      address: 70
+      input_type: input
+      data_type: int16
+      unit_of_measurement: "%"
+
+    - name: "Altherma4 Mixing Kit Leaving Water Temp"
+      unique_id: altherma4_mixing_kit_leaving_water_temp
+      address: 71
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Mixing Kit Target Temp"
+      unique_id: altherma4_mixing_kit_target_temp
+      address: 72
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Leaving Water Temp Pre Phe Outdoor"
+      unique_id: altherma4_leaving_water_temp_pre_phe_outdoor
+      address: 73
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Leaving Water Temp Tank Valve"
+      unique_id: altherma4_leaving_water_temp_tank_valve
+      address: 74
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 DHW Upper Temp"
+      unique_id: altherma4_dhw_upper_temp
+      address: 75
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 DHW Lower Temp"
+      unique_id: altherma4_dhw_lower_temp
+      address: 76
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Remote Controller Room Temp Add"
+      unique_id: altherma4_remote_controller_room_temp_add
+      address: 77
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Water Pressure"
+      unique_id: altherma4_water_pressure
+      address: 78
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: pressure
+      unit_of_measurement: "bar"
+
+    - name: "Altherma4 Main Zone Leaving Target"
+      unique_id: altherma4_main_zone_leaving_target
+      address: 79
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Add Zone Leaving Target"
+      unique_id: altherma4_add_zone_leaving_target
+      address: 80
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Abnormality Counter"
+      unique_id: altherma4_abnormality_counter
+      address: 81
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Unit Operation Mode"
+      unique_id: altherma4_unit_operation_mode
+      address: 82
+      input_type: input
+      data_type: int16
+
+    - name: "Altherma4 Room Heating Setpoint Min"
+      unique_id: altherma4_room_heating_setpoint_min
+      address: 83
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Room Heating Setpoint Max"
+      unique_id: altherma4_room_heating_setpoint_max
+      address: 84
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Room Cooling Setpoint Min"
+      unique_id: altherma4_room_cooling_setpoint_min
+      address: 85
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+    - name: "Altherma4 Room Cooling Setpoint Max"
+      unique_id: altherma4_room_cooling_setpoint_max
+      address: 86
+      input_type: input
+      data_type: int16
+      scale: 0.01
+      precision: 2
+      device_class: temperature
+      unit_of_measurement: "°C"
+
+  # DISCRETE INPUT
+  binary_sensors:
+    - name: "Altherma4 Shutoff Valve"
+      unique_id: altherma4_shutoff_valve
+      address: 0
+      input_type: discrete_input
+
+    - name: "Altherma4 Backup Heater Relay 1"
+      unique_id: altherma4_backup_heater_relay_1
+      address: 1
+      input_type: discrete_input
+
+    - name: "Altherma4 Backup Heater Relay 2"
+      unique_id: altherma4_backup_heater_relay_2
+      address: 2
+      input_type: discrete_input
+
+    - name: "Altherma4 Backup Heater Relay 3"
+      unique_id: altherma4_backup_heater_relay_3
+      address: 3
+      input_type: discrete_input
+
+    - name: "Altherma4 Backup Heater Relay 4"
+      unique_id: altherma4_backup_heater_relay_4
+      address: 4
+      input_type: discrete_input
+
+    - name: "Altherma4 Backup Heater Relay 5"
+      unique_id: altherma4_backup_heater_relay_5
+      address: 5
+      input_type: discrete_input
+
+    - name: "Altherma4 Backup Heater Relay 6"
+      unique_id: altherma4_backup_heater_relay_6
+      address: 6
+      input_type: discrete_input
+
+    - name: "Altherma4 Booster Heater"
+      unique_id: altherma4_booster_heater
+      address: 7
+      input_type: discrete_input
+
+    - name: "Altherma4 Tank Boiler"
+      unique_id: altherma4_tank_boiler
+      address: 8
+      input_type: discrete_input
+
+    - name: "Altherma4 Bivalent"
+      unique_id: altherma4_bivalent
+      address: 9
+      input_type: discrete_input
+
+    - name: "Altherma4 Compressor Run"
+      unique_id: altherma4_compressor_run
+      address: 10
+      input_type: discrete_input
+
+    - name: "Altherma4 Quiet Mode Active"
+      unique_id: altherma4_quiet_mode_active
+      address: 11
+      input_type: discrete_input
+
+    - name: "Altherma4 Holiday Active"
+      unique_id: altherma4_holiday_active
+      address: 12
+      input_type: discrete_input
+
+    - name: "Altherma4 Antifrost Status"
+      unique_id: altherma4_antifrost_status
+      address: 13
+      input_type: discrete_input
+
+    - name: "Altherma4 Water Pipe Freeze Prevention"
+      unique_id: altherma4_water_pipe_freeze_prevention
+      address: 14
+      input_type: discrete_input
+
+    - name: "Altherma4 Disinfection Operation"
+      unique_id: altherma4_disinfection_operation
+      address: 15
+      input_type: discrete_input
+
+    - name: "Altherma4 Defrost"
+      unique_id: altherma4_defrost
+      address: 16
+      input_type: discrete_input
+
+    - name: "Altherma4 Hot Start"
+      unique_id: altherma4_hot_start
+      address: 17
+      input_type: discrete_input
+
+    - name: "Altherma4 DHW Running"
+      unique_id: altherma4_dhw_running
+      address: 18
+      input_type: discrete_input
+      device_class: running
+
+    - name: "Altherma4 Main Zone Running"
+      unique_id: altherma4_main_zone_running
+      address: 19
+      input_type: discrete_input
+      device_class: running
+
+    - name: "Altherma4 Add Zone Running"
+      unique_id: altherma4_add_zone_running
+      address: 20
+      input_type: discrete_input
+      device_class: running
+
+    - name: "Altherma4 Powerful Tank Heatup Request"
+      unique_id: altherma4_powerful_tank_heatup_request
+      address: 21
+      input_type: discrete_input
+
+    - name: "Altherma4 Manual Tank Heatup Request"
+      unique_id: altherma4_manual_tank_heatup_request
+      address: 22
+      input_type: discrete_input
+
+    - name: "Altherma4 Emergency Active"
+      unique_id: altherma4_emergency_active
+      address: 23
+      input_type: discrete_input
+      device_class: safety
+
+    - name: "Altherma4 Circulation Pump Running"
+      unique_id: altherma4_circulation_pump_running
+      address: 24
+      input_type: discrete_input
+      device_class: running
+
+    - name: "Altherma4 Imposed Limit Acceptance"
+      unique_id: altherma4_imposed_limit_acceptance
+      address: 25
+      input_type: discrete_input
+
+  # COIL
+  switches:
+    - name: "Altherma4 DHW Onoff"
+      unique_id: altherma4_dhw_onoff
+      address: 0
+      write_type: coil
+      command_on: 1
+      command_off: 0
+      verify:
+
+    - name: "Altherma4 Main Zone Onoff"
+      unique_id: altherma4_main_zone_onoff
+      address: 1
+      write_type: coil
+      command_on: 1
+      command_off: 0
+      verify:
+
+    - name: "Altherma4 Add Zone Onoff"
+      unique_id: altherma4_add_zone_onoff
+      address: 2
+      write_type: coil
+      command_on: 1
+      command_off: 0
+      verify:
+
+    - name: "Altherma4 Main Heating Schedule Enable"
+      unique_id: altherma4_main_heating_schedule_enable
+      address: 3
+      write_type: coil
+      command_on: 1
+      command_off: 0
+      verify:
+
+    - name: "Altherma4 Main Cooling Schedule Enable"
+      unique_id: altherma4_main_cooling_schedule_enable
+      address: 4
+      write_type: coil
+      command_on: 1
+      command_off: 0
+      verify:
+
+    - name: "Altherma4 Add Heating Schedule Enable"
+      unique_id: altherma4_add_heating_schedule_enable
+      address: 5
+      write_type: coil
+      command_on: 1
+      command_off: 0
+      verify:
+
+    - name: "Altherma4 Add Cooling Schedule Enable"
+      unique_id: altherma4_add_cooling_schedule_enable
+      address: 6
+      write_type: coil
+      command_on: 1
+      command_off: 0
+      verify:
